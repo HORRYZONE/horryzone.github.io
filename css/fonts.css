@@ -1,0 +1,49 @@
+@font-face {
+  font-family: 'Archivo';
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url(../fonts/archivo.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Onest';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/onest.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Saira Stencil One';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/stencil.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Michroma';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/michroma.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Berkshire Swash';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/swash.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-weight: 900;
+  font-display: swap;
+  src: url(../fonts/shoulders.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Silkscreen';
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/silk.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Rajdhani';
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/rajdhani.woff2) format('woff2');
+}

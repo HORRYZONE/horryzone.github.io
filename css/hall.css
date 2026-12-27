@@ -1,0 +1,437 @@
+/* The hall sits behind the page. Words are real page text, held in place while the camera stands still. */
+#hall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.lit #hall {
+  opacity: 1;
+}
+body {
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+#main {
+  position: relative;
+  pointer-events: none;
+}
+.stop {
+  position: relative;
+  height: 170svh;
+}
+.stop:last-child {
+  height: auto;
+}
+.hold {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem var(--pad) clamp(1.5rem, 6svh, 4rem);
+}
+.card {
+  width: min(31rem, 38vw);
+  opacity: var(--see, 1);
+}
+.card:focus-within {
+  opacity: 1;
+}
+.now .card {
+  pointer-events: auto;
+}
+.right .hold {
+  justify-content: flex-end;
+}
+.card h2 {
+  font-size: clamp(2rem, 4.1vw, 4rem);
+  line-height: 1;
+}
+.card h2 a {
+  text-decoration: none;
+}
+.card h2.own {
+  font-family: var(--face), Archivo, sans-serif;
+  font-stretch: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.card .type {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  color: var(--lilac);
+}
+.card .acts {
+  margin-top: 1.6rem;
+}
+.card .list,
+.card .note,
+.card .soon {
+  font-size: 1rem;
+  color: var(--dim);
+}
+.card #found {
+  margin-top: 1.25rem;
+}
+.card #found li {
+  padding: 0.5rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.flatpic {
+  display: none;
+}
+
+.hold::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 48% 0 0;
+  background: linear-gradient(90deg, rgb(8 6 13 / 0.78) 30%, transparent);
+  opacity: var(--see, 1);
+}
+.right .hold::before {
+  inset: 0 0 0 48%;
+  background: linear-gradient(-90deg, rgb(8 6 13 / 0.78) 30%, transparent);
+}
+.mid .hold::before {
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, rgb(8 6 13 / 0.7) 60%);
+}
+
+/* First stop: the name or room title stands in the hall itself once the hall has loaded. */
+.mid .hold {
+  align-items: flex-end;
+}
+.mid .card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0 2rem;
+}
+.mid .card > * {
+  grid-column: 1;
+  max-width: 34rem;
+}
+.mid .card .acts {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  margin: 0;
+}
+.mid h1 {
+  max-width: none;
+  grid-column: 1 / -1;
+  font-size: clamp(3.2rem, min(11vw, 15svh), 10.5rem);
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+  transition: opacity 0.5s ease;
+}
+.lit .mid h1 {
+  opacity: 0;
+}
+.mid .role {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+.mid .role + p {
+  margin-top: 0.35rem;
+}
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-top: 0.75rem;
+}
+.mid .card .index {
+  max-width: 62rem;
+}
+.index a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  color: var(--dim);
+  text-decoration-color: rgb(255 255 255 / 0.25);
+}
+
+/* Contact: the address is the main button, with the logos under it in one strip. */
+.mail {
+  display: flex;
+  margin-top: 1.75rem;
+  border-radius: 1rem;
+  background: var(--chalk);
+  color: var(--night);
+}
+.mail a,
+.mail button {
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  border-radius: 1rem;
+  transition: background-color 0.2s ease;
+}
+.mail a {
+  flex: 1;
+  min-width: 0;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.15rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.addr {
+  overflow-wrap: anywhere;
+}
+.mail ::selection {
+  background: var(--violet);
+  color: #fff;
+}
+.mail button {
+  gap: 0.5rem;
+  min-width: 6.6rem;
+  justify-content: center;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    600 1rem Onest,
+    sans-serif;
+  cursor: pointer;
+}
+.mail button:active .ico {
+  transform: scale(0.88);
+}
+.mail button .ico {
+  transition: transform 0.16s var(--out);
+}
+.mail button:not(.done) .ico + .ico,
+.mail .done .ico:first-child {
+  display: none;
+}
+.mail :focus-visible {
+  outline-color: var(--violet);
+  outline-offset: -4px;
+}
+.card .socials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+  margin-top: 0.75rem;
+  border: 1.5px solid rgb(201 168 255 / 0.3);
+  border-radius: 1rem;
+  background: rgb(8 6 13 / 0.6);
+  overflow: hidden;
+}
+.card .socials a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 6rem;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.card .socials .ico {
+  width: 1.9rem;
+  height: 1.9rem;
+  transition:
+    transform 0.22s var(--out),
+    color 0.2s ease;
+}
+.card .socials a:active .ico {
+  transform: scale(0.92);
+}
+.card .socials :focus-visible {
+  outline-offset: -4px;
+  border-radius: 1rem;
+}
+#contact .acts {
+  margin-top: 0.75rem;
+}
+#contact .acts .btn {
+  flex: 1 1 auto;
+  border-color: rgb(201 168 255 / 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .index a:hover {
+    color: #fff;
+    text-decoration-color: currentColor;
+  }
+  .mail a:hover,
+  .mail button:hover {
+    background: rgb(123 53 232 / 0.16);
+  }
+  .card .socials a:hover {
+    background: color-mix(in srgb, var(--tint) 20%, transparent);
+  }
+  .card .socials a:hover .ico {
+    color: color-mix(in srgb, var(--tint) 72%, #fff);
+    transform: translateY(-3px);
+  }
+}
+
+/* Phones and narrow windows: the piece above, the words below. */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .hold {
+    align-items: flex-end;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+  .right .hold {
+    justify-content: flex-start;
+  }
+  .card {
+    width: 100%;
+    max-width: 36rem;
+  }
+  .card h2 {
+    font-size: clamp(1.8rem, 8.4vw, 3rem);
+  }
+  .card p {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+  }
+  .card .type {
+    margin-top: 0.4rem;
+  }
+  .card .acts {
+    margin-top: 1.1rem;
+  }
+  .hold::before,
+  .right .hold::before,
+  .mid .hold::before {
+    inset: 38% 0 0;
+    background: linear-gradient(transparent, rgb(8 6 13 / 0.82) 45%);
+  }
+  .mid .card {
+    display: block;
+  }
+  .mid .role {
+    font-size: 1.25rem;
+  }
+  .mid h1 {
+    font-size: clamp(3rem, 17vw, 6rem);
+  }
+  .mid .card .acts {
+    margin-top: 1.1rem;
+  }
+  .index {
+    gap: 0 1.1rem;
+    font-size: 1rem;
+  }
+  .mail {
+    margin-top: 1rem;
+  }
+  .mail a {
+    gap: 0.6rem;
+    padding-left: 1rem;
+    font-size: clamp(0.95rem, 4.3vw, 1.125rem);
+  }
+  .mail a,
+  .mail button {
+    min-height: 3.5rem;
+  }
+  .mail button {
+    min-width: 3.25rem;
+    padding: 0;
+  }
+  .mail button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .card .socials a {
+    min-height: 4.75rem;
+    gap: 0.4rem;
+    font-size: clamp(0.8125rem, 3.8vw, 0.9375rem);
+  }
+  .card .socials .ico {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  #contact .acts .btn {
+    padding-inline: 1rem;
+  }
+  @media (max-width: 359px) {
+    .mail a .ico {
+      display: none;
+    }
+  }
+}
+
+/* Less motion, or no 3D support: an ordinary page with pictures. */
+.flat #hall {
+  display: none;
+}
+.flat .stop {
+  height: auto;
+}
+.flat .hold {
+  position: static;
+  min-height: 0;
+  padding-block: 3rem;
+}
+.flat .stop:first-child .hold {
+  padding-top: 8rem;
+}
+.flat #main,
+.flat .card {
+  pointer-events: auto;
+  opacity: 1;
+}
+.flat .hold {
+  gap: clamp(1.5rem, 4vw, 4rem);
+  justify-content: flex-start;
+}
+.flat .hold::before {
+  display: none;
+}
+.flat .flatpic {
+  display: block;
+  width: min(46rem, 52vw);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+.flat .locked .flatpic {
+  opacity: 0.55;
+}
+.flat .note,
+.flat [data-tap],
+.flat [data-scan] {
+  display: none;
+}
+.flat #found {
+  display: block;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .flat .hold {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .flat .flatpic {
+    width: 100%;
+  }
+}

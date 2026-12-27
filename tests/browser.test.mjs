@@ -161,7 +161,14 @@ test('tapping a screen in the hall opens its project', async () => {
   await p.goto(`${url}#/games`);
   await lit(p);
   await at(p, 's-hyper-tag');
-  await p.waitForTimeout(3000);
+  await p.waitForFunction(
+    () => {
+      const { at, goal } = window.hall.state();
+      return goal > 0 && Math.abs(at - goal) < 0.02;
+    },
+    null,
+    { timeout: 30000 },
+  );
   await p.mouse.click(280, 300);
   await p.waitForTimeout(500);
   assert.ok(await open(p));
@@ -270,13 +277,13 @@ test('the first screen is light', async () => {
 });
 // A made-up clock decides how long each frame takes, so the result does not depend on this computer.
 const clock = async (cost) => {
-  const p = await page(240, 420, { deviceScaleFactor: 3 });
+  const p = await page(160, 280, { deviceScaleFactor: 3 });
   await p.addInitScript(
-    `{ const real = requestAnimationFrame.bind(window), cost = ${cost}; let now = 0; window.requestAnimationFrame = f => real(t => { if (window.hall && f.name === 'frame') { now ||= t; now += cost(window.hall.state().ratio); return f(now); } f(t); }); }`,
+    `{ const real = requestAnimationFrame.bind(window), cost = ${cost}; let now = 0; window.drawn = 0; window.requestAnimationFrame = f => real(t => { if (window.hall && f.name === 'frame') { now ||= t; window.drawn++; now += cost(window.hall.state().ratio); return f(now); } f(t); }); }`,
   );
   await p.goto(`${url}#/games`);
   await lit(p);
-  await p.waitForTimeout(12000);
+  await p.waitForFunction(() => window.drawn > 170, null, { timeout: 90000 }); // long enough to lower the sharpness and judge it
   return p.evaluate(() => window.hall.state().ratio);
 };
 test('a phone that caps itself at 30 frames stays sharp', async () => assert.equal(await clock('() => 33.4'), 2.5));

@@ -214,19 +214,18 @@ export const WORKS = [
   {
     id: 'robot',
     room: '3d',
-    model: 'robot',
+    model: 'yandroid',
     status: 'done',
     title: 'Yandroid',
     type: 'Rigged character',
-    about: 'A robot with rabbit ears, a glass face and a friendly wave. A rework is in progress.',
+    about: 'A robot with rabbit ears, an LCD face and a friendly wave. It does not like being poked.',
     did: ['Modelling, rigging and animation'],
     tools: ['Blender'],
     cover: 'media/yandroid/11-wave.webp',
     files: [
       { src: 'media/yandroid/greeting.mp4', label: 'Greeting' },
       { src: 'media/yandroid/jump.mp4', label: 'Tap jump' },
-      { src: 'models/robot.glb', label: 'First 3D model' },
-      { src: 'media/robot.mp4', label: 'First animation' },
+      { src: 'models/yandroid.glb', label: '3D model' },
     ],
     stages: [
       {

@@ -10,12 +10,12 @@ const NOTE = {
   bartkira: 'Drag to spin',
   perfume: 'Drag to turn',
   beads: 'Drag to turn',
-  robot: 'Drag to turn, tap to say hi',
+  robot: 'Drag to turn, tap for a surprise',
   bmo: 'Drag to turn',
   signease: 'Move your pointer or drag. Tap to close the hand.',
 };
 
-const exit = (side) => ({ kind: 'model', name: 'robot', side, accent: '#a77bff', tilt: side * 0.25, back: 1.32 });
+const exit = (side) => ({ kind: 'model', name: 'yandroid', side, accent: '#a77bff', tilt: side * 0.25, back: 1.32 });
 export const socials = () =>
   SITE.links
     .map(

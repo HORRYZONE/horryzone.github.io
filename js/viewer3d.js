@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import { OrbitControls } from '../vendor/three/controls/OrbitControls.js';
+import { actor, isYandroid, loadFaces } from './yandroid.js';
 import { RoomEnvironment } from '../vendor/three/environments/RoomEnvironment.js';
 
 export async function mount(host, src, { onReady, zoom = true } = {}) {
@@ -42,11 +43,13 @@ export async function mount(host, src, { onReady, zoom = true } = {}) {
     .loadAsync(src);
   const turntable = new THREE.Group();
   const model = gltf.scene;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const robot = isYandroid(src) ? actor(model, gltf.animations, await loadFaces(), calm ? 'idle' : 'greeting') : null;
   // Fit any model to the same size, standing on the floor.
-  const box = new THREE.Box3().setFromObject(model),
+  const box = new THREE.Box3().setFromObject(model, !!robot),
     size = box.getSize(new THREE.Vector3()),
-    mid = box.getCenter(new THREE.Vector3());
-  const k = 2 / Math.max(size.x, size.y, size.z);
+    mid = robot ? new THREE.Vector3() : box.getCenter(new THREE.Vector3());
+  const k = (robot ? 1.7 : 2) / Math.max(size.x, size.y, size.z); // the robot needs headroom to jump
   model.scale.multiplyScalar(k);
   model.position.sub(new THREE.Vector3(mid.x, box.min.y, mid.z).multiplyScalar(k));
   turntable.add(model);
@@ -71,8 +74,18 @@ export async function mount(host, src, { onReady, zoom = true } = {}) {
   controls.maxPolarAngle = Math.PI * 0.5;
   canvas.style.touchAction = zoom ? 'none' : 'pan-y'; // let the page scroll past an inline stage
   const h = size.y * k;
-  const mixer = gltf.animations.length ? new THREE.AnimationMixer(model) : null;
-  if (mixer) gltf.animations.forEach((a) => mixer.clipAction(a).play());
+  if (robot) {
+    canvas.setAttribute(
+      'aria-label',
+      '3D robot. Drag or use the arrow keys to turn it. Tap or press Enter to poke it.',
+    );
+    let from;
+    canvas.addEventListener('pointerdown', (e) => (from = [e.clientX, e.clientY]));
+    canvas.addEventListener('pointerup', (e) => {
+      if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 8) robot.jump();
+      from = null;
+    });
+  }
 
   function resize() {
     const w = host.clientWidth,
@@ -94,6 +107,7 @@ export async function mount(host, src, { onReady, zoom = true } = {}) {
     renderer.render(scene, camera);
   }
   canvas.addEventListener('keydown', (e) => {
+    if (robot && e.key === 'Enter') robot.jump();
     const step = { ArrowLeft: -0.2, ArrowRight: 0.2 }[e.key];
     if (step) {
       e.preventDefault();
@@ -106,7 +120,7 @@ export async function mount(host, src, { onReady, zoom = true } = {}) {
     spinning = false;
   });
 
-  let spinning = !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  let spinning = !calm && !robot, // the robot faces you
     visible = true,
     raf = 0,
     before = 0;
@@ -116,7 +130,7 @@ export async function mount(host, src, { onReady, zoom = true } = {}) {
     before = now;
     if (!visible || window.__still) return;
     if (spinning) turntable.rotation.y += dt * 0.45;
-    mixer?.update(dt);
+    if (!calm || robot?.clip() === 'jump') robot?.update(dt);
     controls.update();
     renderer.render(scene, camera);
   }

@@ -209,6 +209,26 @@ test('two quick taps on Next: the last wins, one video at most', async () => {
   assert.equal(await heading(p), names);
   assert.ok((await p.locator('#project video').count()) <= 1);
 });
+test('the robot greets you and jumps when tapped', async () => {
+  const p = await page(900, 600);
+  await p.goto(url);
+  const clip = (name) =>
+    p.waitForFunction((n) => window.hall?.piece?.(0)?.clip?.() === n, name, { timeout: 60000, polling: 50 });
+  await clip('greeting');
+  await p.evaluate(() => window.hall.piece(0).tap());
+  await clip('jump');
+  await clip('idle');
+  assert.deepEqual(p.errors, []);
+});
+test('a frame time from before the start does not spoil the light', async () => {
+  const p = await page(300, 420);
+  await p.addInitScript(
+    "{ const real = requestAnimationFrame.bind(window); let first = true; window.requestAnimationFrame = f => real(t => { if (f.name === 'frame' && first) { first = false; return f(t - 5000); } f(t); }); }",
+  );
+  await p.goto(url);
+  await lit(p);
+  assert.ok((await p.evaluate(() => window.hall.state().light)).every((c) => c >= 0 && c <= 1));
+});
 test('the process button brings the work-in-progress pictures into view', async () => {
   const p = await page(1000, 640, flat);
   await p.goto(`${url}#/3d/robot`);

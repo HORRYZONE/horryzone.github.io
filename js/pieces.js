@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/three/loaders/GLTFLoader.js';
 import { clone } from '../vendor/three/utils/SkeletonUtils.js';
+import { actor, loadFaces } from './yandroid.js';
 
 const gltf = new GLTFLoader().register((p) => {
     p.textureLoader = new THREE.TextureLoader(p.options.manager);
@@ -240,7 +241,7 @@ const POSE = {
   bottle: { h: 2.3, swing: 0.5 },
   beads: { h: 0.82, swing: 0.35, plinth: 1.1 },
   bmo: { h: 1.8, swing: 0.3 },
-  robot: { h: 2.7, swing: 0, plinth: 0.16, sway: 1 },
+  yandroid: { h: 2.7, swing: 0, plinth: 0.16, sway: 1 },
 };
 const FINISH = ['#c2467e', '#1f7fb8', '#7b35e8', '#d9d4cc'];
 function model({ name, accent = '#ffe6cf', h: tall, plinth: base, tilt = 0, back = 1 }, { phone } = {}) {
@@ -258,10 +259,10 @@ function model({ name, accent = '#ffe6cf', h: tall, plinth: base, tilt = 0, back
   hit.position.y = top + h / 2;
   group.add(pivot, hit);
   if (up) {
-    const w = name === 'beads' ? 3.7 : name === 'robot' ? 2.3 : 1.7,
+    const w = name === 'beads' ? 3.7 : name === 'yandroid' ? 2.3 : 1.7,
       b = solid(
         new THREE.Mesh(
-          name === 'robot'
+          name === 'yandroid'
             ? new THREE.CylinderGeometry(w / 2, w / 2, up, 72)
             : new THREE.BoxGeometry(w, up, name === 'beads' ? 1.3 : 1.7),
           new THREE.MeshStandardMaterial({ color: '#17131e', roughness: 0.35, metalness: 0.1 }),
@@ -270,7 +271,7 @@ function model({ name, accent = '#ffe6cf', h: tall, plinth: base, tilt = 0, back
     b.position.y = up / 2;
     group.add(b);
   }
-  let mixer,
+  let robot,
     spin = p.start || 0,
     speed = 0,
     body,
@@ -300,14 +301,11 @@ function model({ name, accent = '#ffe6cf', h: tall, plinth: base, tilt = 0, back
           q.envMapIntensity = 1.8;
           q.depthWrite = /juice/.test(q.name);
         }
-        if (/body/.test(q.name)) body = q;
-        if (/eyes/.test(q.name)) q.emissiveIntensity = 1.6;
+        if (name === 'bottle' && /body/.test(q.name)) body = q;
       }
     });
-    if (g.animations.length) {
-      mixer = new THREE.AnimationMixer(o);
-      mixer.clipAction(g.animations[0]).play();
-      mixer.setTime(0.6);
+    if (name === 'yandroid') {
+      robot = actor(o, g.animations, await loadFaces());
       o.updateMatrixWorld(true);
     }
     const holder = new THREE.Group();
@@ -319,6 +317,7 @@ function model({ name, accent = '#ffe6cf', h: tall, plinth: base, tilt = 0, back
       k = h / s.y;
     const fit = new THREE.Group();
     fit.userData.kept = true;
+    if (robot) c.set(0, 0, 0); // the tail would pull it off centre
     holder.position.set(-c.x * k, -box.min.y * k, -c.z * k);
     holder.scale.setScalar(k);
     fit.add(holder);
@@ -344,12 +343,14 @@ function model({ name, accent = '#ffe6cf', h: tall, plinth: base, tilt = 0, back
       speed = d * 60;
       spin += d * 5;
     },
+    clip: () => robot?.clip(),
     tap() {
       if (body) body.color.set(FINISH[(tone = (tone + 1) % FINISH.length)]);
+      else if (robot) robot.jump();
       else hop = 1;
     },
     update(dt, s) {
-      mixer?.update(dt * (s.near > 0.05 ? 1 : 0));
+      if (s.near > 0.5) robot?.update(dt);
       speed *= Math.exp(-dt * 3);
       spin += dt * speed * 0.3;
       calm += dt * (Math.abs(speed) > 0.02 ? 0 : 1);
@@ -712,7 +713,7 @@ function budget({ accent = '#ffd27a' }) {
 // The first thing you see: the name on the wall with the robot standing in front of it.
 function name({ lines, accent = '#a77bff' }, { phone }) {
   const group = new THREE.Group(),
-    bot = model({ name: 'robot', h: phone ? 2.9 : 2.75 }),
+    bot = model({ name: 'yandroid', h: phone ? 2.9 : 2.75 }),
     marks = [];
   group.add(bot.group);
   if (phone)

@@ -261,7 +261,7 @@ export function createWorld(canvas, { onTap, onHover }) {
   }
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const raw = (now - last) / 1000,
+    const raw = Math.max(0, (now - last) / 1000), // a busy start can hand out a frame time from before `last`
       dt = Math.min(0.1, raw);
     last = now;
     if (!on || !stops.length) return;
@@ -418,6 +418,13 @@ export function createWorld(canvas, { onTap, onHover }) {
       else wake();
     },
     piece: (i) => stops[i]?.piece,
-    state: () => ({ at, goal, ratio, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }),
+    state: () => ({
+      at,
+      goal,
+      ratio,
+      light: accent.toArray(),
+      calls: renderer.info.render.calls,
+      tris: renderer.info.render.triangles,
+    }),
   };
 }

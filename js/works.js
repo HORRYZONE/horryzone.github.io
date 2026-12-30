@@ -221,9 +221,9 @@ export const WORKS = [
     about: 'A robot with rabbit ears, a glass face and a friendly wave. A rework is in progress.',
     did: ['Modelling, rigging and animation'],
     tools: ['Blender'],
-    cover: 'media/yandroid/11-pose-wave.webp',
+    cover: 'media/yandroid/11-wave.webp',
     files: [
-      { src: 'media/yandroid/11-pose-wave.webp', label: 'The rework' },
+      { src: 'media/yandroid/11-wave.webp', label: 'The rework' },
       { src: 'models/robot.glb', label: 'First 3D model' },
       { src: 'media/robot.mp4', label: 'First animation' },
     ],
@@ -284,7 +284,7 @@ export const WORKS = [
         text: 'Looking round, surprised, with the tail curled.',
       },
       {
-        src: 'media/yandroid/13-three-quarter.webp',
+        src: 'media/yandroid/13-now.webp',
         title: 'Where it is now',
         text: 'New hands, face, textures and rig together.',
       },

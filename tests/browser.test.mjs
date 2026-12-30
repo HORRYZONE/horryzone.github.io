@@ -229,6 +229,22 @@ test('a frame time from before the start does not spoil the light', async () => 
   await lit(p);
   assert.ok((await p.evaluate(() => window.hall.state().light)).every((c) => c >= 0 && c <= 1));
 });
+for (const w of [390, 1280])
+  test(`a 3D model fits its box on a sharp screen at ${w}`, async () => {
+    const p = await page(w, 700, { deviceScaleFactor: 2 });
+    await p.goto(`${url}#/3d/bmo`);
+    await p.waitForFunction(() => {
+      const c = document.querySelector('.art canvas');
+      return c && c.width > 300;
+    });
+    const [canvas, box] = await p.evaluate(() =>
+      ['.art canvas', '.art'].map((q) => {
+        const r = document.querySelector(q).getBoundingClientRect();
+        return [r.left, r.top, r.width, r.height].map(Math.round);
+      }),
+    );
+    assert.deepEqual(canvas, box);
+  });
 test('the process button brings the work-in-progress pictures into view', async () => {
   const p = await page(1000, 640, flat);
   await p.goto(`${url}#/3d/robot`);

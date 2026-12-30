@@ -209,6 +209,16 @@ test('two quick taps on Next: the last wins, one video at most', async () => {
   assert.equal(await heading(p), names);
   assert.ok((await p.locator('#project video').count()) <= 1);
 });
+test('the process button brings the work-in-progress pictures into view', async () => {
+  const p = await page(1000, 640, flat);
+  await p.goto(`${url}#/3d/robot`);
+  await p.click('[data-stages]');
+  await p.waitForFunction(() => {
+    const img = document.querySelector('.stages img');
+    return img.naturalWidth && img.getBoundingClientRect().top < innerHeight;
+  });
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'pstages');
+});
 test('scan opens and closes by keyboard', async () => {
   const p = await page(1000, 640);
   await p.goto(`${url}#/games`);

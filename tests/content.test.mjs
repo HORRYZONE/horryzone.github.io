@@ -7,7 +7,7 @@ import { kind } from '../js/files.js';
 import { hasMark } from '../js/icons.js';
 const root = new URL('..', import.meta.url).pathname,
   at = (f) => path.join(root, f);
-const local = (w) => [w.cover, w.clip, ...(w.files || []).map((f) => f.src)].filter(Boolean);
+const local = (w) => [w.cover, w.clip, ...[...(w.files || []), ...(w.stages || [])].map((f) => f.src)].filter(Boolean);
 test('ids are unique and rooms exist', () => {
   assert.equal(new Set(WORKS.map((w) => w.id)).size, WORKS.length);
   WORKS.forEach((w) => assert.ok(ROOMS[w.room], w.id));
@@ -28,7 +28,7 @@ test('finished work explains itself', () => {
 test('ongoing work gives nothing away', () => {
   const on = WORKS.filter((w) => w.status === 'ongoing');
   assert.ok(on.length);
-  for (const w of on) assert.ok(!w.files && !w.links && !w.clip && !w.about, w.id);
+  for (const w of on) assert.ok(!w.files && !w.links && !w.stages && !w.clip && !w.about, w.id);
 });
 test('no phone or ID numbers in the text', () => {
   const walk = (d) =>

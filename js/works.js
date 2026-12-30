@@ -7,6 +7,8 @@
 //   cover   a still image. clip: a short silent mp4 that plays in the room (optional)
 //   files   what people can look at inside the project. The file type decides how it is shown:
 //           images, mp4, mp3, pdf, glb (3D models) or an html page such as a web game
+//   stages  work-in-progress pictures shown in order under the project: src, title, text,
+//           and wide for one that needs the full width (optional)
 //   look    colours and lettering for a game: bg, ink, pop (accent light in the hall), font
 //   model   for 3D work: the file in models/ (without .glb) that stands in the hall
 
@@ -216,13 +218,76 @@ export const WORKS = [
     status: 'done',
     title: 'Yandroid',
     type: 'Rigged character',
-    about: 'A robot with rabbit ears, a glass face and a friendly wave.',
+    about: 'A robot with rabbit ears, a glass face and a friendly wave. A rework is in progress.',
     did: ['Modelling, rigging and animation'],
     tools: ['Blender'],
-    cover: 'media/robot.webp',
+    cover: 'media/yandroid/11-pose-wave.webp',
     files: [
-      { src: 'models/robot.glb', label: '3D model' },
-      { src: 'media/robot.mp4', label: 'Animation' },
+      { src: 'media/yandroid/11-pose-wave.webp', label: 'The rework' },
+      { src: 'models/robot.glb', label: 'First 3D model' },
+      { src: 'media/robot.mp4', label: 'First animation' },
+    ],
+    stages: [
+      {
+        src: 'media/yandroid/01-before.webp',
+        title: 'Before',
+        text: 'The old model: four-digit hands, plain eyes and no textures.',
+        wide: true,
+      },
+      {
+        src: 'media/yandroid/02-hands-old-and-new.webp',
+        title: 'New hands',
+        text: 'Old hand on the left with four digits. New hand on the right with five fingers.',
+      },
+      {
+        src: 'media/yandroid/03-hand-wireframe.webp',
+        title: 'Hand mesh',
+        text: 'Extra loops sit where the fingers bend.',
+      },
+      {
+        src: 'media/yandroid/04-lcd-face.webp',
+        title: 'LCD face',
+        text: 'The eyes and mouth are now pixels on a screen.',
+      },
+      { src: 'media/yandroid/05-four-expressions.webp', title: 'Expressions', text: 'Smile, blink, shocked and wink.' },
+      {
+        src: 'media/yandroid/06-texture-stages.webp',
+        title: 'Textures',
+        text: 'No textures, colour block-in, then the final textures.',
+        wide: true,
+      },
+      {
+        src: 'media/yandroid/07-texture-details.webp',
+        title: 'Texture details',
+        text: 'Shoes, ears, chest, back and tail.',
+      },
+      {
+        src: 'media/yandroid/08-knee-and-elbow-topology.webp',
+        title: 'Knees and elbows',
+        text: 'Before on the left. On the right, clean loops for bending.',
+      },
+      {
+        src: 'media/yandroid/09-rig-controls.webp',
+        title: 'Rig',
+        text: 'The control rig over the robot, seen in Blender.',
+        wide: true,
+      },
+      {
+        src: 'media/yandroid/10-control-panel.webp',
+        title: 'Control panel',
+        text: 'Sliders for the face, tail, hands and coat, beside the head.',
+        wide: true,
+      },
+      {
+        src: 'media/yandroid/12-pose-look-round.webp',
+        title: 'Pose test',
+        text: 'Looking round, surprised, with the tail curled.',
+      },
+      {
+        src: 'media/yandroid/13-three-quarter.webp',
+        title: 'Where it is now',
+        text: 'New hands, face, textures and rig together.',
+      },
     ],
   },
   {

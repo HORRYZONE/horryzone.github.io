@@ -223,7 +223,8 @@ export const WORKS = [
     tools: ['Blender'],
     cover: 'media/yandroid/11-wave.webp',
     files: [
-      { src: 'media/yandroid/11-wave.webp', label: 'The rework' },
+      { src: 'media/yandroid/greeting.mp4', label: 'Greeting' },
+      { src: 'media/yandroid/jump.mp4', label: 'Tap jump' },
       { src: 'models/robot.glb', label: 'First 3D model' },
       { src: 'media/robot.mp4', label: 'First animation' },
     ],
@@ -285,8 +286,24 @@ export const WORKS = [
       },
       {
         src: 'media/yandroid/13-now.webp',
-        title: 'Where it is now',
-        text: 'New hands, face, textures and rig together.',
+        title: 'All together',
+        text: 'New hands, face, textures and rig in one pose.',
+      },
+      {
+        src: 'media/yandroid/14-neutral-face.webp',
+        title: 'Neutral face',
+        text: 'The greeting starts with no mouth, then turns into a smile.',
+      },
+      {
+        src: 'media/yandroid/15-annoyed-face.webp',
+        title: 'Annoyed face',
+        text: 'A new expression for when someone taps on the robot.',
+      },
+      {
+        src: 'media/yandroid/16-tap-jump.webp',
+        title: 'Where it is now: animation',
+        text: 'The tap jump: startled, up in the air with a straight tail, then annoyed. Rendered in Cycles.',
+        wide: true,
       },
     ],
   },
